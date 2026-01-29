@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Tells the browser how to read special characters (important) -->
+    <meta charset="UTF-8">
+    <!-- Makes the site look good on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>College Library Book Recommendation</title>
+    
+    <!-- Connects our CSS file -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Modern, clean Google font – looks professional -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top navigation bar -->
+    <header>
+        <nav aria-label="Main navigation">
+            <!-- Logo / site name -->
+            <div class="logo">Library Recommendations</div>
+            
+            <!-- Menu links -->
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#recommend">Recommend a Book</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content area -->
+    <main>
+
+        <!-- Big welcome section (hero) -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Recommend Books for Our College Library</h1>
+                <p>Your suggestions help build a better collection for every student and faculty member.</p>
+                <a href="#recommend" class="btn primary-btn">Recommend Now</a>
+            </div>
+        </section>
+
+        <!-- How the recommendation process works -->
+        <section id="how-it-works" aria-labelledby="how-heading">
+            <h2 id="how-heading">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Submit Details</h3>
+                    <p>Fill in book info and why it matters to our community.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Library Review</h3>
+                    <p>Team evaluates based on relevance, demand, and budget.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Collection Update</h3>
+                    <p>Approved books are added for everyone to enjoy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The main form where users recommend books -->
+        <section id="recommend" aria-labelledby="recommend-heading">
+            <h2 id="recommend-heading">Submit Your Recommendation</h2>
+            
+            <form action="#" method="post" novalidate>
+                <!-- Name – optional -->
+                <div class="form-group">
+                    <label for="name">Your Name (Optional)</label>
+                    <input type="text" id="name" name="name" minlength="2" placeholder="e.g., Alex Kumar">
+                    <span class="error-msg">At least 2 characters if provided.</span>
+                </div>
+
+                <!-- Email – required -->
+                <div class="form-group">
+                    <label for="email">Email (Required)</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@college.edu">
+                    <span class="error-msg">Please enter a valid email.</span>
+                </div>
+
+                <!-- Book title – required -->
+                <div class="form-group">
+                    <label for="title">Book Title (Required)</label>
+                    <input type="text" id="title" name="title" required minlength="3" placeholder="e.g., Atomic Habits">
+                    <span class="error-msg">Title is required (min 3 chars).</span>
+                </div>
+
+                <!-- Author – required -->
+                <div class="form-group">
+                    <label for="author">Author(s) (Required)</label>
+                    <input type="text" id="author" name="author" required minlength="3" placeholder="e.g., James Clear">
+                    <span class="error-msg">Author is required.</span>
+                </div>
+
+                <!-- ISBN – optional, only numbers allowed -->
+                <div class="form-group">
+                    <label for="isbn">ISBN (Optional)</label>
+                    <input type="text" id="isbn" name="isbn" pattern="^(?:\d{10}|\d{13})$" placeholder="e.g., 9780735211292">
+                    <span class="error-msg">10 or 13 digits only.</span>
+                </div>
+
+                <!-- Category dropdown – required -->
+                <div class="form-group">
+                    <label for="category">Category (Required)</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select one</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="science">Science & Technology</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business & Economics</option>
+                        <option value="arts">Arts & Humanities</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="error-msg">Please select a category.</span>
+                </div>
+
+                <!-- Radio buttons for format – optional -->
+                <fieldset class="form-group">
+                    <legend>Preferred Format (Optional)</legend>
+                    <div class="radio-group">
+                        <input type="radio" id="print" name="format" value="print">
+                        <label for="print">Print</label>
+
+                        <input type="radio" id="ebook" name="format" value="ebook">
+                        <label for="ebook">eBook</label>
+
+                        <input type="radio" id="both" name="format" value="both">
+                        <label for="both">Both</label>
+                    </div>
+                </fieldset>
+
+                <!-- Reason textarea – required, needs to be thoughtful -->
+                <div class="form-group">
+                    <label for="reason">Why Recommend This Book? (Required, min 30 chars)</label>
+                    <textarea id="reason" name="reason" required minlength="30" rows="6" placeholder="Explain how it benefits students, courses, or research..."></textarea>
+                    <span class="error-msg">Provide at least 30 characters for your reason.</span>
+                </div>
+
+                <!-- Big submit button -->
+                <button type="submit" class="btn primary-btn">Submit Recommendation</button>
+            </form>
+        </section>
+
+        <!-- FAQ section with clickable questions -->
+        <section id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <input type="checkbox" id="faq1">
+                    <label for="faq1" class="faq-question">Who can recommend books?</label>
+                    <div class="faq-answer"><p>All current students, faculty, and staff.</p></div>
+                </div>
+                <div class="faq-item">
+                    <input type="checkbox" id="faq2">
+                    <label for="faq2" class="faq-question">How long for review?</label>
+                    <div class="faq-answer"><p>Usually 2–4 weeks; high-demand items prioritized.</p></div>
+                </div>
+                <div class="faq-item">
+                    <input type="checkbox" id="faq3">
+                    <label for="faq3" class="faq-question">What if we already have it?</label>
+                    <div class="faq-answer"><p>We'll inform you — extra copies or demand notes help!</p></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom footer -->
+    <footer>
+        <p>© 2026 College Library. All rights reserved. | Email: library@college.edu</p>
+    </footer>
+
+</body>
+</html>
